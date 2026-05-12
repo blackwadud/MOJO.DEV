@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  letter-spacing: -0.015em;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* Theme (bullet-proof, no Tailwind dark needed) */
+body {
+  background: #ffffff;
+  color: #000000;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
+  background: #000000;
+  color: #ffffff;
+}
+/* Hide default cursor */
+* {
+  cursor: none;
+}
+
+/* --- CURSOR --- */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 120ms ease, opacity 200ms ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;   /* smaller ring */
+  height: 18px;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 160ms ease, height 160ms ease, border-width 160ms ease, opacity 200ms ease;
+  opacity: 0.8;
+}
+
+/* hover reaction */
+.cursor-ring.cursor-hover {
+  width: 28px;
+  height: 28px;
+  border-width: 1px;
+  opacity: 1;
+}
+.cursor-dot.cursor-hover {
+  opacity: 0.8;
+}
+
+/* click pulse */
+.cursor-ring.cursor-click {
+  width: 34px;
+  height: 34px;
+  opacity: 0.9;
+}
+.cursor-dot.cursor-click {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+/* --- WEB3 LINK EFFECTS --- */
+
+/* Give these effects to any link you want by adding class="web3-link" */
+.web3-link {
+  position: relative;
+  display: inline-block;
+  line-height: 0.95;
+  transform: translateZ(0);
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
+  will-change: transform, filter;
+}
+
+/* underline reveal (clean + futuristic) */
+.web3-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease;
+  opacity: 0.85;
+}
+
+/* shimmer line */
+.web3-link::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  bottom: -6px;
+  width: 20%;
+  height: 2px;
+  background: currentColor;
+  opacity: 0;
+  filter: blur(0.2px);
+}
+
+/* hover = lift + underline + shimmer */
+.web3-link:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
+}
+html.dark .web3-link:hover {
+  filter: drop-shadow(0 10px 24px rgba(255,255,255,0.08));
+}
+
+.web3-link:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateX(600%); opacity: 0; }
+}
+.web3-link:hover::before {
+  opacity: 1;
+  animation: shimmer 800ms ease forwards;
+}
+
+/* click = punch */
+.web3-link:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* optional glitch text (subtle) */
+@keyframes glitchShift {
+  0%, 100% { transform: translateY(-2px); }
+  20% { transform: translateY(-2px) translateX(1px); }
+  40% { transform: translateY(-2px) translateX(-1px); }
+  60% { transform: translateY(-2px) translateX(2px); }
+  80% { transform: translateY(-2px) translateX(-2px); }
+}
+.web3-link.glitch:hover {
+  animation: glitchShift 220ms linear 1;
+}
+
+/* click ripple pulse (works without JS) */
+.web3-link.ripple:active::after {
+  transform: scaleX(1);
+}
+.web3-link.ripple:active {
+  filter: none;
+}
+
+.web3-link {
+  position: relative;
+  display: inline-block;
+}
+
+.web3-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.web3-link:hover::after {
+  transform: scaleX(1);
+}
+
